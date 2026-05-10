@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Life Guide ── 川崎エリア 暮らしの手引</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #14110d;
+    --ink-soft:   #25201a;
+    --paper:      #f4ecd8;
+    --paper-warm: #ebe1c8;
+    --paper-deep: #d9cba8;
+    --vermilion:  #a8321e;
+    --vermilion-d:#7a2415;
+    --gold:       #a88a3a;
+    --gold-light: #c9a85a;
+    --gold-pale:  #ddc488;
+    --sumi:       #2a241d;
+    --rule:       #b8a578;
+    --muted:      #7a6e5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', 'Shippori Mincho', serif;
+    font-weight: 300;
+    line-height: 1.95;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 138, 58, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 50%, rgba(168, 50, 30, 0.04), transparent);
+  }
+
+  body::before {
+    content:'';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.05 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+  }
+
+  body::after {
+    content:'';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(20, 17, 13, 0.18) 100%);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1f1a14 0%, #14110d 70%);
+    padding: 4rem 1.5rem;
+  }
+
+  .seigaiha {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .asanoha-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .ink-circles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ink-circles circle { fill: none; stroke-width: 0.6; }
+  .ink-circles .c1 { stroke: rgba(201, 168, 90, 0.18); animation: breathe 8s ease-in-out infinite; }
+  .ink-circles .c2 { stroke: rgba(201, 168, 90, 0.10); animation: breathe 10s ease-in-out infinite 1s; }
+  .ink-circles .c3 { stroke: rgba(168, 50, 30, 0.10); animation: breathe 12s ease-in-out infinite 2s; }
+
+  @keyframes breathe {
+    0%,100% { transform: scale(1); opacity: 0.5; }
+    50%     { transform: scale(1.04); opacity: 0.9; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 5;
+    max-width: 720px;
+    text-align: center;
+    color: var(--paper);
+  }
+
+  .hero-mark {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    animation: fade-in 1.2s ease 0.2s both;
+  }
+  .hero-mark svg { width: 60px; height: 60px; }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold-pale);
+    margin-bottom: 1.5rem;
+    padding-left: 0.5em;
+    animation: fade-in 1.2s ease 0.4s both;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin: 0 1rem;
+  }
+
+  .hero-title-jp {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    color: var(--paper);
+    margin-bottom: 0.8rem;
+    animation: slide-up 1.2s ease 0.6s both;
+  }
+
+  .hero-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+    animation: fade-in 1.2s ease 0.8s both;
+  }
+
+  .hero-divider {
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2.5rem;
+    animation: extend-line 1.5s ease 1s both;
+  }
+  @keyframes extend-line {
+    from { width: 0; }
+    to { width: 100px; }
+  }
+
+  .greeting {
+    background: linear-gradient(135deg, rgba(244, 236, 216, 0.04) 0%, rgba(244, 236, 216, 0.08) 100%);
+    border: 1px solid rgba(201, 168, 90, 0.3);
+    padding: 3rem 2.5rem 2.5rem;
+    margin: 0 auto 3rem;
+    max-width: 580px;
+    text-align: left;
+    position: relative;
+    backdrop-filter: blur(8px);
+    animation: slide-up 1.2s ease 1.2s both;
+  }
+
+  .greeting::before, .greeting::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--gold);
+  }
+  .greeting::before {
+    top: -1px; left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .greeting::after {
+    bottom: -1px; right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+
+  .greeting-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201, 168, 90, 0.2);
+  }
+
+  .greeting p {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.92rem;
+    line-height: 2.1;
+    color: rgba(244, 236, 216, 0.85);
+    font-weight: 300;
+    text-align: justify;
+  }
+  .greeting p strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .greeting-sign {
+    text-align: right;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(201, 168, 90, 0.15);
+    font-family: 'Shippori Mincho', serif;
+    color: var(--gold-pale);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+  }
+  .greeting-sign .seal {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    background: var(--vermilion);
+    color: var(--paper);
+    line-height: 36px;
+    text-align: center;
+    margin-left: 0.8rem;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 2px;
+    transform: rotate(2deg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .scroll-cue {
+    color: rgba(201, 168, 90, 0.5);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    animation: fade-in 1s ease 1.8s both;
+  }
+  .scroll-cue-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0.8rem auto 0;
+    animation: scroll-pulse 2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scroll-pulse {
+    0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+    50%      { transform: scaleY(1); opacity: 1; }
+  }
+
+  @keyframes fade-in { from {opacity:0;} to {opacity:1;} }
+  @keyframes slide-up {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(20, 17, 13, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(201, 168, 90, 0.3);
+    border-bottom: 1px solid rgba(201, 168, 90, 0.3);
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(244, 236, 216, 0.55);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    padding: 1.1rem 1.2rem;
+    white-space: nowrap;
+    transition: color 0.3s, background 0.3s;
+    position: relative;
+    border-right: 1px solid rgba(201, 168, 90, 0.1);
+  }
+  nav a:first-child { border-left: 1px solid rgba(201, 168, 90, 0.1); }
+
+  nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold-light);
+    transition: width 0.3s, left 0.3s;
+  }
+  nav a:hover { color: var(--gold-light); }
+  nav a:hover::before { width: 100%; left: 0; }
+  nav a .num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 5;
+  }
+
+  .section {
+    padding: 6rem 0 3rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .section-no {
+    flex-shrink: 0;
+    width: 70px;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+    padding-right: 1.2rem;
+  }
+  .section-no .roman {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    display: block;
+  }
+  .section-no .latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .section-title-wrap { flex: 1; }
+  .section-title-jp {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .section-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: var(--vermilion);
+    text-transform: uppercase;
+  }
+
+  .lead {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    line-height: 2.1;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 2rem;
+    text-align: justify;
+  }
+  .lead strong {
+    font-weight: 600;
+    color: var(--vermilion);
+  }
+
+  /* ROUTES */
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .route {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 1.6rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--gold);
+  }
+
+  .route-kanji {
+    position: absolute;
+    bottom: -1.2rem;
+    right: -0.6rem;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 5rem;
+    color: rgba(201, 168, 90, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .route-no {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .route-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .route-body {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.83rem;
+    line-height: 1.9;
+    color: rgba(244, 236, 216, 0.7);
+    margin-bottom: 1.2rem;
+  }
+
+  .route-tag {
+    display: inline-block;
+    border: 1px solid rgba(201, 168, 90, 0.4);
+    color: var(--gold-pale);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    font-family: 'Shippori Mincho', serif;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-deep);
+    padding: 1.8rem 1.6rem;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transition: width 0.3s, height 0.3s;
+  }
+  .card::before {
+    top: 6px; left: 6px;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+  .card::after {
+    bottom: 6px; right: 6px;
+    border-bottom: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(20, 17, 13, 0.12);
+    border-color: var(--gold);
+  }
+  .card:hover::before, .card:hover::after {
+    width: 22px;
+    height: 22px;
+  }
+
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--ink);
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    border-radius: 1px;
+  }
+  .card-icon svg { width: 22px; height: 22px; }
+
+  .card-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .card-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.83rem;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    margin-bottom: 0.9rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    background: var(--paper);
+    border: 1px solid var(--paper-deep);
+    color: var(--muted);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.7rem;
+  }
+  .tag.vermilion {
+    background: var(--vermilion);
+    color: var(--paper);
+    border-color: var(--vermilion);
+  }
+  .tag.gold {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  .highlight {
+    position: relative;
+    background: var(--paper-warm);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-left: 3px solid var(--vermilion);
+  }
+  .highlight::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 3px;
+    height: 30%;
+    background: var(--gold);
+  }
+  .highlight p {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+  .highlight strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .highlight-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--vermilion);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* SPOTS */
+  .spots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .spot {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    cursor: default;
+  }
+  .spot-art {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease;
+  }
+  .spot:hover .spot-art { transform: scale(1.06); }
+
+  .spot-art svg {
+    width: 80%;
+    height: 80%;
+    opacity: 0.85;
+  }
+
+  .spot-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 17, 13, 0.95) 0%, rgba(20, 17, 13, 0.5) 50%, transparent 80%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.4rem 1.2rem;
+  }
+  .spot-no {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .spot-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--paper);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .spot-desc {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.74rem;
+    line-height: 1.7;
+    color: rgba(244, 236, 216, 0.65);
+  }
+
+  /* TV VISUAL */
+  .tv-visual {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2.5rem;
+    margin: 2rem 0 1rem;
+    padding: 2rem 1rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-deep);
+    flex-wrap: wrap;
+  }
+  .tv-item { text-align: center; }
+  .tv-screen {
+    background: var(--ink);
+    border: 2px solid var(--rule);
+    margin-bottom: 0.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(244, 236, 216, 0.3);
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    transition: all 0.4s;
+  }
+  .tv-screen.best {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(168, 138, 58, 0.25);
+  }
+  .tv-screen.best::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: -1.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .tv-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .tv-label small {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 580px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-deep);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .checklist li:hover {
+    background: #fff;
+    border-color: var(--gold);
+  }
+  .check-mark {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--gold);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+  }
+  .check-mark svg { width: 12px; height: 12px; }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .summary-tile {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.6rem 1rem;
+    text-align: center;
+    border: 1px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-tile svg {
+    width: 32px;
+    height: 32px;
+    color: var(--gold-light);
+    margin-bottom: 0.7rem;
+  }
+  .summary-tile span {
+    display: block;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+  }
+  .summary-tile small {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ORNAMENT */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 4rem 0;
+    color: var(--gold);
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    max-width: 200px;
+  }
+  .ornament svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    margin-top: 6rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--gold);
+  }
+
+  .footer-asanoha {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .footer-mark { margin-bottom: 1.5rem; }
+  .footer-mark svg {
+    width: 50px;
+    height: 50px;
+    color: var(--gold-light);
+  }
+
+  .footer-title {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+  .footer-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .footer-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    line-height: 2;
+    color: rgba(244, 236, 216, 0.7);
+  }
+  .footer-meta {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201, 168, 90, 0.2);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+
+  .back-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    background: var(--ink);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s, background 0.3s;
+    text-decoration: none;
+    z-index: 100;
+  }
+  .back-top.show { opacity: 1; transform: translateY(0); }
+  .back-top:hover { background: var(--gold); color: var(--ink); }
+  .back-top svg { width: 16px; height: 16px; }
+
+  @media (max-width: 720px) {
+    .routes { grid-template-columns: 1fr; }
+    .section-header { gap: 1rem; }
+    .section-no { width: 56px; padding-right: 0.8rem; }
+    .section-title-jp { font-size: 1.4rem; }
+    .greeting { padding: 2rem 1.5rem 1.8rem; }
+    .tv-visual { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+
+  <svg class="seigaiha" viewBox="0 0 800 80" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="seigaihaPat" x="0" y="0" width="60" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 0 30 A 30 30 0 0 1 60 30" fill="none" stroke="#c9a85a" stroke-width="0.8"/>
+        <path d="M -30 30 A 30 30 0 0 1 30 30" fill="none" stroke="#c9a85a" stroke-width="0.8"/>
+        <path d="M 30 30 A 30 30 0 0 1 90 30" fill="none" stroke="#c9a85a" stroke-width="0.8"/>
+        <path d="M 0 15 A 15 15 0 0 1 30 15" fill="none" stroke="#c9a85a" stroke-width="0.6"/>
+        <path d="M 30 15 A 15 15 0 0 1 60 15" fill="none" stroke="#c9a85a" stroke-width="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="80" fill="url(#seigaihaPat)"/>
+  </svg>
+
+  <svg class="asanoha-bottom" viewBox="0 0 800 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="asanohaTop" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+        <g stroke="#c9a85a" stroke-width="0.5" fill="none">
+          <line x1="30" y1="0" x2="30" y2="60"/>
+          <line x1="0" y1="30" x2="60" y2="30"/>
+          <line x1="0" y1="0" x2="60" y2="60"/>
+          <line x1="60" y1="0" x2="0" y2="60"/>
+          <line x1="0" y1="30" x2="30" y2="0"/>
+          <line x1="30" y1="0" x2="60" y2="30"/>
+          <line x1="0" y1="30" x2="30" y2="60"/>
+          <line x1="30" y1="60" x2="60" y2="30"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="800" height="100" fill="url(#asanohaTop)"/>
+  </svg>
+
+  <svg class="ink-circles" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+    <circle class="c1" cx="400" cy="300" r="180" style="transform-origin:400px 300px;"/>
+    <circle class="c2" cx="400" cy="300" r="240" style="transform-origin:400px 300px;"/>
+    <circle class="c3" cx="400" cy="300" r="300" style="transform-origin:400px 300px;"/>
+    <line x1="0" y1="300" x2="800" y2="300" stroke="rgba(201,168,90,0.05)"/>
+    <line x1="400" y1="0" x2="400" y2="600" stroke="rgba(201,168,90,0.05)"/>
+  </svg>
+
+  <div class="hero-inner">
+
+    <div class="hero-mark">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="none" stroke="#c9a85a" stroke-width="0.8"/>
+        <circle cx="30" cy="30" r="22" fill="none" stroke="#c9a85a" stroke-width="0.5"/>
+        <rect x="20" y="14" width="20" height="32" fill="none" stroke="#c9a85a" stroke-width="1"/>
+        <line x1="20" y1="22" x2="40" y2="22" stroke="#c9a85a" stroke-width="0.8"/>
+        <line x1="20" y1="38" x2="40" y2="38" stroke="#c9a85a" stroke-width="0.8"/>
+        <line x1="30" y1="14" x2="30" y2="46" stroke="#c9a85a" stroke-width="0.8"/>
+        <line x1="14" y1="46" x2="46" y2="46" stroke="#c9a85a" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="hero-eyebrow">NEIGHBORHOOD GUIDE</div>
+
+    <h1 class="hero-title-jp">暮らしの手引</h1>
+    <div class="hero-title-en">Area Life Guide  /  Kawasaki  /  MMXXVI</div>
+
+    <div class="hero-divider"></div>
+
+    <div class="greeting">
+      <div class="greeting-title">ご 挨 拶</div>
+      <p>
+        この度はご入居誠におめでとうございます。下の<strong>202号室</strong>に住んでおります<strong>林</strong>と申します。
+        <br><br>
+        引越しの直後はご不便も多いかと存じ、私自身がこのエリアで暮らす中で「便利」「お薦めしたい」と感じた場所を一冊にまとめました。
+        交通・買い物・食事処・娯楽・行政手続まで、実際に使ってみて良かった所だけを記しております。
+        <br><br>
+        ご参考になれば幸いです。何かお困りのことがございましたら、どうぞお気軽にお声掛けください。
+        今後とも、何卒よろしくお願い申し上げます。
+      </p>
+      <div class="greeting-sign">
+        二〇二号室　　林
+        <span class="seal">林</span>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      SCROLL
+      <div class="scroll-cue-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#access"><span class="num">I</span>　交　通</a>
+  <a href="#shopping"><span class="num">II</span>　買 物</a>
+  <a href="#gourmet"><span class="num">III</span>　食 事</a>
+  <a href="#leisure"><span class="num">IV</span>　娯 楽</a>
+  <a href="#sports"><span class="num">V</span>　運 動</a>
+  <a href="#admin"><span class="num">VI</span>　行 政</a>
+  <a href="#home"><span class="num">VII</span>　住 居</a>
+</nav>
+
+<main>
+
+  <!-- I. ACCESS -->
+  <section class="section" id="access">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">I</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">交 通 ・ 周 辺 エ リ ア</h2>
+        <div class="section-title-en">Access &amp; Surrounding Area</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      当エリアは三つの主要拠点へ容易にアクセスできるという地の利があります。日々の用途に応じてお使い分け下さい。
+      徒歩・自転車・バスが基本で、特に<strong>変速機付きクロスバイク</strong>があれば行動範囲が一段と広がります。
+    </p>
+
+    <div class="routes">
+      <div class="route">
+        <span class="route-kanji">川</span>
+        <div class="route-no">ROUTE 01</div>
+        <div class="route-title">川 崎 方 面</div>
+        <p class="route-body">
+          当エリア最大のターミナル。雨天・寒冷期は家の前のガスト前バス停より川崎行きバスが便利。
+          自転車では約十五分。京急利用時は「ソリッドスクエア」下車が至便。
+        </p>
+        <span class="route-tag">BUS / BICYCLE</span>
+      </div>
+
+      <div class="route">
+        <span class="route-kanji">横</span>
+        <div class="route-no">ROUTE 02</div>
+        <div class="route-title">横 浜 方 面</div>
+        <p class="route-body">
+          新川崎駅より乗車。みなとみらい・赤レンガ倉庫・夜景の名所など大人向けの店が充実。
+          記念日や落ち着いた外食におすすめのエリアです。
+        </p>
+        <span class="route-tag">TRAIN</span>
+      </div>
+
+      <div class="route">
+        <span class="route-kanji">杉</span>
+        <div class="route-no">ROUTE 03</div>
+        <div class="route-title">武蔵小杉方面</div>
+        <p class="route-body">
+          大型商業施設が集積する近隣エリア。ショッピング・外食ともに豊富で、家族でのお出掛けにも最適です。
+        </p>
+        <span class="route-tag">TRAIN / BICYCLE</span>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">— TIP —</span>
+      <p><strong>自転車が要の街。</strong>このエリアの移動は変速機付きクロスバイクがあれば、ほぼ網羅できます。坂道が多いため、変速機は実用上ほぼ必須とお考え下さい。</p>
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" opacity="0.7"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- II. SHOPPING -->
+  <section class="section" id="shopping">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">II</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">買 物 ・ 生 活 用 品</h2>
+        <div class="section-title-en">Shopping &amp; Daily Goods</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      食料品から家具まで、生活物資の入手は非常に良好な環境です。各店に特色がありますので、用途に応じてお使い分け下さい。
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18l-2 13H5L3 6z"/><path d="M3 6L2 3H0"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/>
+          </svg>
+        </div>
+        <div class="card-title">スーパー各種</div>
+        <p class="card-text">店毎に品揃え・価格帯が異なります。複数を使い分けるのが当エリアの基本スタイル。</p>
+        <div class="card-tags">
+          <span class="tag">ライフ</span>
+          <span class="tag">オリンピック</span>
+          <span class="tag">マルエツ</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <div class="card-title">ブックオフ</div>
+        <p class="card-text">中古本・家電・家具まで揃う。引越し直後の物入りな時期にも頼りになります。</p>
+        <div class="card-tags">
+          <span class="tag">中古</span>
+          <span class="tag">リユース</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div class="card-title">コーナン</div>
+        <p class="card-text">急な生活用品の購入に重宝するホームセンター。日用品全般を扱います。</p>
+        <div class="card-tags">
+          <span class="tag vermilion">急ぎの調達に</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>
+          </svg>
+        </div>
+        <div class="card-title">島忠（シマチュー）</div>
+        <p class="card-text">距離はやや離れますが、家具・インテリアの品揃えが秀逸。意匠も洗練されています。</p>
+        <div class="card-tags">
+          <span class="tag gold">家具・インテリア◎</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
+          </svg>
+        </div>
+        <div class="card-title">コンビニエンス</div>
+        <p class="card-text">主要三チェーンが徒歩圏内に揃います。日常使いには困りません。</p>
+        <div class="card-tags">
+          <span class="tag">セブン</span>
+          <span class="tag">ローソン</span>
+          <span class="tag">ファミマ</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 16V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12"/>
+            <path d="M3 4h6"/><path d="M3 8h6"/><path d="M3 12h6"/>
+            <circle cx="15" cy="19" r="3"/>
+          </svg>
+        </div>
+        <div class="card-title">ドラッグストア</div>
+        <p class="card-text">薬剤師対応が必要な場合はこちらへ。オリンピック内でも一般薬は購入できます。</p>
+        <div class="card-tags">
+          <span class="tag">徒歩圏内</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- III. GOURMET -->
+  <section class="section" id="gourmet">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">III</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">食 事 ・ 飲 食</h2>
+        <div class="section-title-en">Cuisine &amp; Dining</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      自炊にも外食にも適した環境で、特に<strong>麺処</strong>は当エリアの隠れた誇りでもあります。
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+            <line x1="6" y1="17" x2="18" y2="17"/>
+          </svg>
+        </div>
+        <div class="card-title">自 炊 の 環 境</div>
+        <p class="card-text">スーパーが複数あり、各店ごとに特色があります。少しずつ開拓しながら自炊を楽しめる環境です。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="14" rx="9" ry="4"/>
+            <path d="M3 14v2a9 4 0 0 0 18 0v-2"/>
+            <line x1="6" y1="10" x2="6" y2="6"/><line x1="12" y1="10" x2="12" y2="4"/><line x1="18" y1="10" x2="18" y2="6"/>
+          </svg>
+        </div>
+        <div class="card-title">麺 処 の 街</div>
+        <p class="card-text">ラーメン店が密集する激戦区。名店も多く、食べ歩きが楽しめます。お薦め店は別便にてご紹介予定。</p>
+        <div class="card-tags">
+          <span class="tag vermilion">名店多数</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--vermilion);">
+        <div class="card-icon" style="background:var(--vermilion);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17c1.5-2 4-2 5.5 0s4 2 5.5 0 4-2 5.5 0"/>
+            <path d="M3 12c1.5-2 4-2 5.5 0s4 2 5.5 0 4-2 5.5 0"/>
+            <path d="M3 7c1.5-2 4-2 5.5 0s4 2 5.5 0 4-2 5.5 0"/>
+          </svg>
+        </div>
+        <div class="card-title">志 楽 の 湯</div>
+        <p class="card-text">温泉施設。<strong style="color:var(--ink);">先に蕎麦を頂いてから湯に浸かる</strong>のが当エリア通の流儀。蕎麦の評価が殊の外高いことで知られます。</p>
+        <div class="card-tags">
+          <span class="tag gold">林の一推し</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L4 8 L4 16 L12 22 L20 16 L20 8 Z"/>
+      <path d="M12 2 L12 22 M4 8 L20 16 M20 8 L4 16"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- IV. LEISURE -->
+  <section class="section" id="leisure">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">IV</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">娯 楽 ・ 観 光 ・ 自 然</h2>
+        <div class="section-title-en">Leisure &amp; Sightseeing</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      映画館・神社仏閣・動物園・河川敷と、<strong>四季を通じて愉しめる</strong>名所に恵まれているのも当エリアの魅力です。
+    </p>
+
+    <div class="spots">
+
+      <div class="spot">
+        <div class="spot-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c9a85a" stroke-width="1">
+            <rect x="40" y="60" width="120" height="120"/>
+            <rect x="50" y="80" width="20" height="30"/>
+            <rect x="90" y="80" width="20" height="30"/>
+            <rect x="130" y="80" width="20" height="30"/>
+            <rect x="50" y="120" width="20" height="30"/>
+            <rect x="90" y="120" width="20" height="30"/>
+            <rect x="130" y="120" width="20" height="30"/>
+            <polygon points="40,60 100,30 160,60"/>
+            <circle cx="100" cy="155" r="3" fill="#c9a85a"/>
+            <line x1="100" y1="155" x2="100" y2="180"/>
+            <circle cx="160" cy="35" r="8" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <div class="spot-overlay">
+          <div class="spot-no">SPOT 01</div>
+          <div class="spot-title">チ ネ チ ッ タ</div>
+          <div class="spot-desc">川崎屈指の娯楽の殿堂。映画館を中心にイタリア街風の趣のある空間で、噴水・夜景・催事と見所多数。</div>
+        </div>
+      </div>
+
+      <div class="spot">
+        <div class="spot-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c9a85a" stroke-width="1">
+            <rect x="30" y="40" width="140" height="6"/>
+            <rect x="40" y="50" width="120" height="4"/>
+            <rect x="55" y="46" width="6" height="100"/>
+            <rect x="139" y="46" width="6" height="100"/>
+            <line x1="100" y1="54" x2="100" y2="120"/>
+            <line x1="20" y1="146" x2="180" y2="146"/>
+            <rect x="80" y="120" width="40" height="6"/>
+            <rect x="75" y="126" width="50" height="6"/>
+            <rect x="70" y="132" width="60" height="6"/>
+            <rect x="65" y="138" width="70" height="6"/>
+          </svg>
+        </div>
+        <div class="spot-overlay">
+          <div class="spot-no">SPOT 02</div>
+          <div class="spot-title">川 崎 大 師</div>
+          <div class="spot-desc">交通至便の名刹。初詣の盛大さは全国に知られる所。周辺の神社散策も一興です。</div>
+        </div>
+      </div>
+
+      <div class="spot">
+        <div class="spot-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c9a85a" stroke-width="1">
+            <path d="M 20 150 L 70 70 L 110 110 L 150 60 L 180 150 Z" stroke-width="0.8"/>
+            <circle cx="50" cy="130" r="12"/>
+            <line x1="50" y1="142" x2="50" y2="155"/>
+            <circle cx="160" cy="125" r="14"/>
+            <line x1="160" y1="139" x2="160" y2="155"/>
+            <g fill="#c9a85a">
+              <circle cx="90" cy="100" r="2"/>
+              <circle cx="110" cy="90" r="2"/>
+              <circle cx="130" cy="80" r="2"/>
+              <circle cx="75" cy="110" r="1.5"/>
+              <circle cx="145" cy="100" r="1.5"/>
+            </g>
+            <circle cx="40" cy="40" r="10" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <div class="spot-overlay">
+          <div class="spot-no">SPOT 03</div>
+          <div class="spot-title">夢見ヶ崎動物公園</div>
+          <div class="spot-desc">入場無料の動物公園。桜の季節は格別の景観を呈します。坂が多いため自転車は変速機推奨。</div>
+        </div>
+      </div>
+
+      <div class="spot">
+        <div class="spot-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c9a85a" stroke-width="1">
+            <path d="M 0 100 Q 50 80 100 100 T 200 100" stroke-width="0.8"/>
+            <path d="M 0 110 Q 50 90 100 110 T 200 110" stroke-width="0.5" opacity="0.7"/>
+            <path d="M 0 120 Q 50 100 100 120 T 200 120" stroke-width="0.5" opacity="0.5"/>
+            <g fill="#c9a85a">
+              <circle cx="40" cy="50" r="2"/>
+              <circle cx="80" cy="35" r="1.5"/>
+              <circle cx="120" cy="55" r="2"/>
+              <circle cx="160" cy="40" r="1.5"/>
+              <circle cx="60" cy="70" r="1"/>
+              <circle cx="140" cy="75" r="1"/>
+              <circle cx="100" cy="60" r="1.2"/>
+            </g>
+            <path d="M -10 40 Q 30 30 70 45" stroke-width="0.6"/>
+            <path d="M 130 30 Q 170 35 210 45" stroke-width="0.6"/>
+            <line x1="60" y1="140" x2="140" y2="140" stroke-width="0.8"/>
+            <line x1="60" y1="135" x2="60" y2="170" stroke-width="0.6"/>
+            <line x1="140" y1="135" x2="140" y2="170" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <div class="spot-overlay">
+          <div class="spot-no">SPOT 04</div>
+          <div class="spot-title">多 摩 川</div>
+          <div class="spot-desc">自転車で行ける名所。桜の頃の景観は地元民も楽しみにする絶景。撮影・散歩にも最適。</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">— ANNOTATION —</span>
+      <p><strong>三月下旬から四月上旬にかけての多摩川の桜</strong>は、地元の者が毎年楽しみにする風物詩。人物撮影の背景としても殊の外美しく、ご家族の記念撮影にも最適です。</p>
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" opacity="0.7"/>
+      <circle cx="12" cy="12" r="2" fill="none"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- V. SPORTS -->
+  <section class="section" id="sports">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">V</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">運 動 ・ ス ポ ー ツ</h2>
+        <div class="section-title-en">Sports &amp; Fitness</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      民間ジム・公共施設ともに充実しており、運動習慣を保つには非常に良い環境です。
+    </p>
+
+    <div class="cards">
+      <div class="card" style="border-left: 3px solid var(--gold);">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <circle cx="12" cy="14" r="3"/>
+          </svg>
+        </div>
+        <div class="card-title">市民スポーツセンター</div>
+        <p class="card-text">当エリア最高のコストパフォーマンス。民間施設に比して圧倒的に安価でご利用頂けます。</p>
+        <div class="card-tags">
+          <span class="tag">バレーボール</span>
+          <span class="tag">バドミントン</span>
+          <span class="tag">バスケ</span>
+          <span class="tag gold">コスパ◎</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 12h12"/><path d="M3 9l3 3-3 3"/><path d="M21 9l-3 3 3 3"/>
+            <rect x="6" y="10" width="12" height="4"/>
+          </svg>
+        </div>
+        <div class="card-title">民 間 ジ ム</div>
+        <p class="card-text">複数の民間ジムが存在。オリンピック近隣には新しい女性向け施設（チョコザップ系）も開業しています。</p>
+        <div class="card-tags">
+          <span class="tag">女性向け有</span>
+          <span class="tag">新規開業</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- VI. ADMIN -->
+  <section class="section" id="admin">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">VI</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">行 政 ・ 公 共 施 設</h2>
+        <div class="section-title-en">Public Services</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      引越し直後の各種お手続きが集約できる<strong>恵まれた立地</strong>です。主要施設は徒歩圏内に揃っております。
+    </p>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a88a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div><strong>市役所</strong>　住民票・各種届出・各種申請</div>
+      </li>
+      <li>
+        <div class="check-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a88a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div><strong>住民票関連施設</strong>　手続全般に対応</div>
+      </li>
+      <li>
+        <div class="check-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a88a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div><strong>図書館</strong>　学習・資料閲覧に</div>
+      </li>
+    </ul>
+
+    <div class="highlight">
+      <span class="highlight-label">— REMARK —</span>
+      <p>行政施設が近いというのは、地味ながら大きな利点です。引越し直後の各種手続も滞りなく進められます。</p>
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L4 8 L4 16 L12 22 L20 16 L20 8 Z"/>
+      <path d="M12 2 L12 22 M4 8 L20 16 M20 8 L4 16"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- VII. HOME -->
+  <section class="section" id="home">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">VII</span>
+        <span class="latin">Capitulum</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">住 居 の 設 え</h2>
+        <div class="section-title-en">Home &amp; Interior</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      ご入居後にご留意頂きたい設備のご案内と、当家具配置の経験から得た助言です。
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="card-title">ALSOK セキュリティ</div>
+        <p class="card-text">ご入居後にアプリの導入と初期設定をお願いします。施錠・解除の履歴がアプリで確認可能。さらなる防犯には監視カメラ導入も一案です。</p>
+        <div class="card-tags">
+          <span class="tag">アプリ要設定</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/>
+            <line x1="10" y1="11" x2="10" y2="17"/>
+            <line x1="14" y1="11" x2="14" y2="17"/>
+          </svg>
+        </div>
+        <div class="card-title">ゴ ミ 出 し</div>
+        <p class="card-text">建物裏の収集場所へお出し下さい。<strong style="color:var(--vermilion);">分別を誤ると回収されません</strong>のでご注意。朝八時迄推奨。粗大ゴミはネット申請が便利。</p>
+        <div class="card-tags">
+          <span class="tag vermilion">分別注意・8時前</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3 L6 14 A 6 6 0 0 0 18 14 L18 3"/>
+            <line x1="3" y1="3" x2="9" y2="3"/>
+            <line x1="15" y1="3" x2="21" y2="3"/>
+            <line x1="12" y1="20" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div class="card-title">浴 室 の 壁</div>
+        <p class="card-text">浴室の壁面は<strong style="color:var(--ink);">磁石が利く仕様</strong>。マグネット式の収納器具が活用でき、空間を非常に有効に使えます。</p>
+        <div class="card-tags">
+          <span class="tag gold">磁石対応</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <p class="lead" style="margin-bottom:1rem;">
+        <strong>テレビの寸法目安</strong>　── 当家の経験則として、リビングが広めなため大型機の方が映えます。
+      </p>
+      <div class="tv-visual">
+        <div class="tv-item">
+          <div class="tv-screen" style="width:88px;height:52px;">55″</div>
+          <div class="tv-label">55 inch<small>少し小さい</small></div>
+        </div>
+        <div class="tv-item">
+          <div class="tv-screen best" style="width:115px;height:68px;">65″</div>
+          <div class="tv-label">65 inch<small>最適バランス</small></div>
+        </div>
+        <div class="tv-item">
+          <div class="tv-screen" style="width:148px;height:88px;">80″</div>
+          <div class="tv-label">80 inch<small>配置難しい</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" opacity="0.7"/>
+      <circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- SUMMARY -->
+  <section class="section" id="summary">
+    <div class="section-header">
+      <div class="section-no">
+        <span class="roman">∞</span>
+        <span class="latin">Conclusio</span>
+      </div>
+      <div class="section-title-wrap">
+        <h2 class="section-title-jp">総 括</h2>
+        <div class="section-title-en">In Summary</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      都心への利便性、買い物の充実度、自然との距離感、行政施設の近さ、運動環境──
+      <strong>暮らしを構成するあらゆる要素が均衡良く揃った街</strong>です。永く住むに値する地と存じます。
+    </p>
+
+    <div class="summary-grid">
+      <div class="summary-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="16" rx="2"/>
+          <path d="M4 11h16"/>
+          <line x1="8" y1="3" x2="8" y2="11"/>
+          <line x1="16" y1="3" x2="16" y2="11"/>
+          <circle cx="8" cy="15" r="1" fill="currentColor"/>
+          <circle cx="16" cy="15" r="1" fill="currentColor"/>
+        </svg>
+        <span>交通至便</span>
+        <small>ACCESS</small>
+      </div>
+      <div class="summary-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18l-2 13H5L3 6z"/><path d="M3 6L2 3H0"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/>
+        </svg>
+        <span>買物便利</span>
+        <small>SHOPPING</small>
+      </div>
+      <div class="summary-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 C 8 6 8 10 12 14 C 16 10 16 6 12 2 Z"/>
+          <path d="M12 14 L 12 22"/>
+        </svg>
+        <span>自然豊か</span>
+        <small>NATURE</small>
+      </div>
+      <div class="summary-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <path d="M9 22V12h6v10"/>
+        </svg>
+        <span>行政近接</span>
+        <small>PUBLIC</small>
+      </div>
+      <div class="summary-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12 Q 12 6 21 12"/>
+          <path d="M3 12 Q 12 18 21 12"/>
+        </svg>
+        <span>運動環境</span>
+        <small>SPORTS</small>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <span class="highlight-label">— CLOSING —</span>
+      <p>
+        この度はご近所となり、誠に光栄に存じます。
+        ご不明な点・お困りごとがございましたら、いつでも<strong>202号室の林</strong>までお声掛けください。
+        今後とも何卒よろしくお願い申し上げます。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <svg class="footer-asanoha" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="asanohaFooter" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+        <g stroke="#c9a85a" stroke-width="0.5" fill="none">
+          <line x1="40" y1="0" x2="40" y2="80"/>
+          <line x1="0" y1="40" x2="80" y2="40"/>
+          <line x1="0" y1="0" x2="80" y2="80"/>
+          <line x1="80" y1="0" x2="0" y2="80"/>
+          <line x1="0" y1="40" x2="40" y2="0"/>
+          <line x1="40" y1="0" x2="80" y2="40"/>
+          <line x1="0" y1="40" x2="40" y2="80"/>
+          <line x1="40" y1="80" x2="80" y2="40"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="800" height="400" fill="url(#asanohaFooter)"/>
+  </svg>
+
+  <div class="footer-mark">
+    <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="0.8">
+      <circle cx="30" cy="30" r="28"/>
+      <circle cx="30" cy="30" r="22"/>
+      <rect x="20" y="14" width="20" height="32"/>
+      <line x1="20" y1="22" x2="40" y2="22"/>
+      <line x1="20" y1="38" x2="40" y2="38"/>
+      <line x1="30" y1="14" x2="30" y2="46"/>
+    </svg>
+  </div>
+
+  <div class="footer-title">暮 ら し の 手 引</div>
+  <div class="footer-en">— Area Life Guide / MMXXVI —</div>
+
+  <div class="footer-text">
+    川崎エリア　二〇二六年版<br>
+    二〇二号室　林　謹白<br>
+    どうぞ末永くよろしくお願い申し上げます
+  </div>
+
+  <div class="footer-meta">
+    NEIGHBORHOOD　·　KAWASAKI　·　EDITION 2026
+  </div>
+</footer>
+
+<a href="#top" class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  sections.forEach(s => obs.observe(s));
+
+  const btn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 500);
+  });
+</script>
+
+</body>
+</html>
